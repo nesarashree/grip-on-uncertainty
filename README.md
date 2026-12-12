@@ -10,6 +10,10 @@ I model this as a POMDP on a five-level "hallway" of grip settings (0, 25, 50, 7
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
+<p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
+
+*The closed loop on the hand. The policy picks an action from the current belief, the simulated user responds with a noisy error signal that updates the belief, and the next grip level is read from the simulated hand itself rather than from the slip model.*
+
 <img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
 
 *Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a user who wants a 100% grip. (a) Reading the grip from finger angle: the controller becomes certain of the goal, but the hand stays at 75%, because ErrPs judge actions rather than outcomes. (b) Reading the grip with the fingertip force sensors: the same blocked fingers register a 100% grip, and the hand holds the grasp the user wants.*
@@ -50,7 +54,7 @@ hand/          the MuJoCo Ability Hand in the control loop
 results/       saved outputs of every experiment
 data/          the hand's measured transition table
 paper.pdf      the final paper
-media/         the hand figure and paper preview used in this README
+media/         figures and the paper preview used in this README
 third_party/   PSYONIC's Ability Hand API and MuJoCo model (MIT license)
 ```
 
