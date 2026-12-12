@@ -1,5 +1,3 @@
-# hand
-
 Runs the controller on a MuJoCo simulation of the PSYONIC Ability Hand. The next grip level is read from the simulated hand rather than drawn from the slip model, so physical effects such as an object blocking the fingers change the outcome.
 
 | File | Description |
