@@ -1,5 +1,3 @@
-# results
-
 Saved outputs of every experiment, so results can be inspected without rerunning the code. Regret values are means over 2000 games with 95% confidence intervals.
 
 | File | Contents |
