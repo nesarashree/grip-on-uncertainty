@@ -12,7 +12,7 @@ I model this as a POMDP on a five-level "hallway" of grip settings (0, 25, 50, 7
 
 ## Paper
 
-**[Read the full paper (PDF)](paper.pdf)**
+**[Read the full paper! (PDF)](paper.pdf)**
 
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
 
