@@ -1,6 +1,4 @@
-# Experiments
-
-Scripts that produce every result in the project. Outputs are written to `results/`.
+These are the scripts that produce every result in the project. Outputs are written to `results/`.
 
 | File | Description |
 |---|---|
