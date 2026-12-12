@@ -24,8 +24,6 @@ Against the exact optimum, Thompson sampling incurs up to 48% more regret and QM
 
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
 
-**[Read the full paper! (PDF)](paper.pdf)**
-
 <small>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</small>
 
 ## Running the code
@@ -43,7 +41,7 @@ Every experiment uses 2000 games per setting with seed 0, and every method sees 
 
 ## Repository layout
 
-Each folder contains a short README describing its files.
+Each folder contains a short README describing its files! Here's the breakdown:
 
 ```
 hallway/       POMDP model, policies, and the exact optimal solver
@@ -51,8 +49,8 @@ experiments/   scripts that produce every result in results/
 hand/          the MuJoCo Ability Hand in the control loop
 results/       saved outputs of every experiment
 data/          the hand's measured transition table
-paper.pdf      the final paper
-media/         figures and the paper preview used in this README
+paper.pdf      my final paper (linked above)
+media/         for this README
 third_party/   PSYONIC's Ability Hand API and MuJoCo model (MIT license)
 ```
 
