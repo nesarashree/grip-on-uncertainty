@@ -1,10 +1,12 @@
 # hand
 
-runs the controller on the psyonic ability hand in mujoco. the next grip level comes from the simulated hand, not the slip model, so things like a bar blocking the fingers actually matter.
+Runs the controller on a MuJoCo simulation of the PSYONIC Ability Hand. The next grip level is read from the simulated hand rather than drawn from the slip model, so physical effects such as an object blocking the fingers change the outcome.
 
-- `hand_sim.py` - maps grip levels to finger angles, reads the grip back (from angle, or angle + fingertip force), plays a closed-loop game
-- `measure_transitions.py` - measures the hand's transition table -> `data/hand_transitions.json`
-- `closed_loop_eval.py` - closed-loop games for every goal, in free space and with the bar -> `results/hand_closed_loop.json`
-- `record.py` - records a game as a gif -> `media/`
+| File | Description |
+|---|---|
+| `hand_sim.py` | Maps grip levels to finger joint angles, reads the achieved grip back (from joint angles alone or with fingertip force), and plays a closed-loop game. |
+| `measure_transitions.py` | Measures the hand's transition table and saves it to `data/hand_transitions.json`. |
+| `closed_loop_eval.py` | Runs closed-loop games for every goal, in free space and with a blocking bar, and saves `results/hand_closed_loop.json`. |
+| `record.py` | Records a game as an animated GIF in `media/`. |
 
-needs `mujoco` installed.
+These scripts require the `mujoco` package.

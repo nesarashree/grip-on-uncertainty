@@ -1,3 +1,3 @@
 # third_party
 
-`psyonic/` is the part of psyonic's ability hand api and mujoco model this project uses, from https://github.com/psyonicinc/ability-hand-api (mit license, kept in `psyonic/LICENSE`). the small changes i made are listed in `psyonic/NOTICE.md`.
+`psyonic/` contains the parts of PSYONIC's Ability Hand API and MuJoCo model that this project uses, taken from [psyonicinc/ability-hand-api](https://github.com/psyonicinc/ability-hand-api) under the MIT license (included as `psyonic/LICENSE`). The small modifications I made are listed in `psyonic/NOTICE.md`.

@@ -1,15 +1,17 @@
 # results
 
-saved outputs, so you can check numbers without rerunning anything. all regrets are means over 2000 games with 95% confidence intervals.
+Saved outputs of every experiment, so results can be inspected without rerunning the code. Regret values are means over 2000 games with 95% confidence intervals.
 
-- `core.json` - every policy across horizons and noise levels
-- `optimal.json` - exact optimal regret, number of belief states, solve time
-- `high_noise.json` - exact optimum and policies at high noise
-- `asymmetric.json` - asymmetric errp noise
-- `unknown_eps.json` - noise known vs wrongly assumed vs inferred
-- `drift.json` - drifting goal
-- `policy_analysis.json` - where each policy disagrees with the optimum
-- `rl.json` - q-learning learning curves
-- `hand_mismatch.json` - planning with the hand's measured transitions
-- `hand_closed_loop.json` - closed-loop games on the hand
-- `hand_*_goal*.json` - logs of the recorded gif games
+| File | Contents |
+|---|---|
+| `core.json` | Every policy across horizons and noise levels. |
+| `optimal.json` | Exact optimal regret, number of belief states, and solve time. |
+| `high_noise.json` | The exact optimum and each policy at high noise levels. |
+| `asymmetric.json` | Results under asymmetric ErrP noise. |
+| `unknown_eps.json` | A known noise level compared with a wrongly assumed one and one inferred online. |
+| `drift.json` | Results with a drifting goal. |
+| `policy_analysis.json` | Where each approximate policy departs from the optimum, and the cost of each departure. |
+| `rl.json` | Q-learning learning curves. |
+| `hand_mismatch.json` | Planning with the hand's measured transitions. |
+| `hand_closed_loop.json` | Closed-loop games on the simulated hand. |
+| `hand_*_goal*.json` | Step-by-step logs of the recorded games shown in `media/`. |

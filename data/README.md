@@ -1,3 +1,5 @@
 # data
 
-- `hand_transitions.json` - the hand's measured transition table over the 5 grip levels, for free space and with the bar, read from angle or angle + force. made by `hand/measure_transitions.py`. the `hand` experiment uses it so that one runs without mujoco
+| File | Description |
+|---|---|
+| `hand_transitions.json` | The hand's measured transition table over the five grip levels, in free space and with a blocking bar, with the grip read from joint angles alone or with fingertip force. Produced by `hand/measure_transitions.py`. The `hand` experiment reads this file, so it runs without MuJoCo. |

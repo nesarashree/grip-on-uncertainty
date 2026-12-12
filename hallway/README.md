@@ -1,9 +1,11 @@
 # hallway
 
-the core model. everything else imports from here.
+The core model. Every other part of the project imports from this package.
 
-- `model.py` - the 5-tile hallway (grip levels), left/stay/right, slip model, reward, and backward induction for each goal
-- `belief.py` - the simulated person (noisy error signals) and the bayes filters: known noise, unknown noise, drifting goal
-- `policies.py` - thompson sampling, qmdp, lookahead, plus oracle and ignore-the-person baselines
-- `optimal.py` - the exact bayes-optimal solver. the belief only depends on a vector of counts so the belief mdp is finite
-- `game.py` - plays one game or 2000, with common random numbers so every policy sees the same noise
+| File | Description |
+|---|---|
+| `model.py` | The five-level hallway of grip settings, the actions (open, hold, close), the slip model, the reward, and finite-horizon backward induction for each goal. |
+| `belief.py` | The simulated user, who emits noisy error signals, and the Bayes filters for a known noise level, an unknown noise level, and a drifting goal. |
+| `policies.py` | Thompson sampling, QMDP and belief-space lookahead, plus an oracle and an "ignore the user" baseline. |
+| `optimal.py` | The exact Bayes-optimal solver. Because the belief depends only on a vector of contradiction counts, the belief MDP is finite and can be solved by backward induction. |
+| `game.py` | Plays a single game or a batch of games, using common random numbers so that every policy faces the same noise. |

@@ -1,77 +1,77 @@
-# errp-hallway-hand
+# Inferring Intent from Error Signals on a Prosthetic Hand
 
-my final project for aa228/cs238 (decision making under uncertainty) at stanford, fall 2026. it won best project :)
+Final project for AA228/CS238, Decision Making under Uncertainty (Stanford, Fall 2026). **Winner of the Best Project award.**
 
-the setup: a prosthetic hand has to pick a grip for someone, but the person never says what grip they want. the only feedback is an error-related potential (errp), a brain signal that fires when the machine does something wrong, and decoded errps are noisy. so the hand has to act and figure out what the person wants at the same time.
+A prosthetic hand has to choose a grip for its user, but the user never states which grip they want. The only feedback is an error-related potential (ErrP): a brain signal that appears when the machine does something the user did not intend. Decoded ErrPs are noisy, so the hand has to act and infer the user's intent at the same time.
 
-i model it as a pomdp on a 5-level "hallway" (grip 0/25/50/75/100%). the hidden state is the person's goal grip and every error signal gets flipped with prob ε. the main things i did:
+I model this as a POMDP on a five-level "hallway" of grip settings (0, 25, 50, 75 and 100%). The hidden state is the user's goal grip, and each error signal is flipped with probability ε. The project makes three contributions:
 
-- found a count-based sufficient statistic for the belief so the belief mdp is finite, which gives the **exact bayes-optimal policy** (up to T = 20). then measured thompson sampling, qmdp, lookahead and q-learning against the true optimum instead of just against each other
-- tested robustness to asymmetric errp noise (published decoding rates), unknown ε, and a goal that drifts over time
-- ran the controller on a mujoco model of the psyonic ability hand. found a failure mode where the hand gets blocked by an object and the errp feedback can't tell, and fixed it with the touch sensors
+- **An exact Bayes-optimal policy.** The belief depends only on a vector of counts, which makes the belief MDP finite and solvable exactly for horizons up to T = 20. This lets me measure Thompson sampling, QMDP, belief-space lookahead and Q-learning against the true optimum rather than against each other.
+- **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
+- **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
-| free space, goal 75% | bar in the way, goal 100% | bar, with force readout |
+| Free space, goal 75% | Bar blocking the fingers, goal 100% | Bar, with force readout |
 |---|---|---|
 | ![free](media/hand_free_goal75.gif) | ![bar](media/hand_bar_goal100.gif) | ![force](media/hand_bar_goal100_force.gif) |
 
-right side of each gif is the machine's belief over the person's goal (blue = true goal, which the machine doesn't see). in the middle one the machine gets totally sure the person wants 100%, but the bar stops the fingers at 75% and the person never complains, because "close more" is the right action. the errp judges the action, not the outcome. counting a grip as 100% once the fingertip sensors read > 35 N fixes it (right).
+The right half of each animation shows the machine's belief over the user's goal; the true goal, which the machine never observes, is shown in blue. In the middle animation, the machine becomes certain that the user wants a 100% grip, but the bar stops the fingers at 75%. The user never signals an error, because "close more" is the correct action. ErrPs judge actions, not outcomes, so they cannot report a grasp that failed. Treating the grip as 100% once the fingertip sensors read more than 35 N restores the missing outcome information (right).
 
-## results
+## Results
 
-![regret](media/regret.png)
+![Regret of each policy versus horizon and noise level](media/regret.png)
 
-regret over 2000 games (± 95% ci):
+Regret over 2000 games (mean ± 95% confidence interval):
 
-| | ε = 0.2, T = 20 | ε = 0.3, T = 20 | ε = 0.3, T = 40 |
+| Policy | ε = 0.2, T = 20 | ε = 0.3, T = 20 | ε = 0.3, T = 40 |
 |---|---|---|---|
-| thompson sampling | 72.0 ± 2.0 | 119.4 ± 2.1 | 163.6 ± 4.3 |
-| qmdp | 57.1 ± 2.4 | 91.8 ± 3.0 | 137.6 ± 5.7 |
-| 2-step lookahead | 51.5 ± 2.1 | 84.3 ± 2.9 | **112.5 ± 4.8** |
-| exact optimum | **48.7** | **83.5** | too big to solve |
+| Thompson sampling | 72.0 ± 2.0 | 119.4 ± 2.1 | 163.6 ± 4.3 |
+| QMDP | 57.1 ± 2.4 | 91.8 ± 3.0 | 137.6 ± 5.7 |
+| Two-step lookahead | 51.5 ± 2.1 | 84.3 ± 2.9 | **112.5 ± 4.8** |
+| Exact optimum | **48.7** | **83.5** | intractable |
 
-- the belief is b(g) ~ r^m_g with r = ε/(1-ε), where m_g counts how many signals contradicted goal g. so you only need the counts, and the belief mdp has 5.7M states at T = 20 (solves in ~1.5 min)
-- thompson sampling ends up 30-48% above optimal, qmdp 5-17%, 2-step lookahead within 6%
-- q-learning gets to the optimum too: tabular on the counts hits 52.0 vs 51.4 optimal (T = 10, 5e5 episodes), linear belief features get 85.5 vs 83.5 (T = 20)
-- qmdp beats thompson on reward but thompson is better at actually identifying the goal. lookahead gets both
-- with unknown ε, inferring it jointly with the goal works (0.29 for a true 0.3). assuming ε is small when it isn't barely hurts reward but makes the belief confidently wrong
-- drifting goal: a drift-aware filter raises tracking from 67% to 83%
-- on the hand: with the bar, goal-100% games end with the right guess every time and the hand never at the goal. with the force readout all 30 closed-loop bar games end at the goal
+- **Exact solution.** The belief has the form b(g) ∝ r^(m_g), where r = ε/(1−ε) and m_g counts the signals that contradicted goal g. The counts are therefore a sufficient statistic. At T = 20 the belief MDP has 5.7 million states and solves in about 1.5 minutes.
+- **Optimality gaps.** Thompson sampling incurs 30–48% more regret than the optimum, QMDP 5–17%, and two-step lookahead stays within 6%.
+- **Reinforcement learning.** Q-learning approaches the optimum: tabular Q-learning on the counts reaches 52.0 against an optimal 51.4 (T = 10, 5×10⁵ episodes), and linear belief features reach 85.5 against 83.5 (T = 20).
+- **Reward versus identification.** QMDP earns more reward than Thompson sampling, but Thompson sampling identifies the goal more reliably. Lookahead does well on both.
+- **Unknown noise level.** Inferring ε jointly with the goal recovers it accurately (0.29 for a true value of 0.3). Wrongly assuming a low ε barely changes reward but leaves the belief confidently wrong.
+- **Drifting goal.** A drift-aware filter raises goal tracking from 67% to 83%.
+- **Hand.** With the bar in place, every 100%-goal game ends with the correct belief but the hand never reaches the goal. With the force readout, all 30 closed-loop bar games end at the goal.
 
-![hand](media/hand_mismatch.png)
+![Percentage of steps at the goal grip on the simulated hand](media/hand_mismatch.png)
 
-## what's in here
+## Repository layout
 
-each folder has its own short readme.
+Each folder contains a short README describing its files.
 
 ```
-hallway/       the pomdp, the policies, and the exact optimal solver
-experiments/   scripts that produce every number -> results/
-hand/          the mujoco ability hand in the loop
+hallway/       POMDP model, policies, and the exact optimal solver
+experiments/   scripts that produce every result in results/
+hand/          the MuJoCo Ability Hand in the control loop
 results/       saved outputs of every experiment
 data/          the hand's measured transition table
-media/         gifs and plots for this readme
-third_party/   psyonic's ability hand api + mujoco model (mit)
+media/         animations and plots used in this README
+third_party/   PSYONIC's Ability Hand API and MuJoCo model (MIT license)
 ```
 
-## running it
+## Running the code
 
-python 3.10+
+Requires Python 3.10 or later.
 
 ```bash
 pip install -r requirements.txt
-python3 experiments/run_experiments.py   # all the hallway stuff, ~20 min
-python3 experiments/rl.py                # q-learning
-python3 hand/closed_loop_eval.py         # the hand games
+python3 experiments/run_experiments.py   # all hallway experiments, about 20 minutes
+python3 experiments/rl.py                # Q-learning
+python3 hand/closed_loop_eval.py         # closed-loop games on the simulated hand
 ```
 
-everything uses 2000 games per setting, seed 0, same random numbers across methods.
+Every experiment uses 2000 games per setting with seed 0, and every method sees the same random draws (common random numbers), so differences between methods are not due to noise.
 
-## background
+## Background
 
-this grew out of my honors thesis work in the neural interaction lab (prof. todd coleman), which had the hallway setup and a thompson sampling prototype. the exact optimum, qmdp/lookahead, q-learning, the robustness experiments and the whole hand part were new for this class.
+This project extends my honors thesis work in the Neural Interaction Lab (Prof. Todd Coleman), which provided the hallway setup and a Thompson sampling prototype. The exact optimal solver, QMDP and lookahead, Q-learning, the robustness experiments, and the hand application were developed for this course.
 
-## credits
+## Acknowledgments
 
-- psyonic ability hand api + mujoco model: https://github.com/psyonicinc/ability-hand-api (mit), copied into `third_party/psyonic/`, changes listed in its NOTICE.md
-- mujoco (todorov et al. 2012)
-- i used claude to help write and debug code
+- PSYONIC Ability Hand API and MuJoCo model: [psyonicinc/ability-hand-api](https://github.com/psyonicinc/ability-hand-api) (MIT license). The parts used are included in `third_party/psyonic/`, with my changes listed in its `NOTICE.md`.
+- MuJoCo physics engine (Todorov, Erez and Tassa, 2012).
+- Claude (Anthropic) assisted with writing and debugging code.

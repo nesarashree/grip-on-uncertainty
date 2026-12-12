@@ -1,14 +1,21 @@
 # experiments
 
-scripts that make every number. outputs go to `results/`.
+Scripts that produce every result in the project. Outputs are written to `results/`.
 
-- `run_experiments.py` - all the hallway experiments. run one with `python3 experiments/run_experiments.py <name>`:
-  - `core` - every policy across horizons and noise levels
-  - `optimal` - the exact optimum for T = 5, 10, 20
-  - `noise` - high noise (eps up to 0.45)
-  - `asym` - asymmetric errp noise using published decoding rates
-  - `eps` - noise level unknown to the machine
-  - `drift` - the person's goal changes over time
-  - `hand` - planning with the hand's measured transitions instead of the assumed slip model
-- `policy_analysis.py` - follows the optimal policy and checks where each approximate policy disagrees and how much it costs
-- `rl.py` - q-learning on the belief mdp (tabular on counts, and linear features)
+| File | Description |
+|---|---|
+| `run_experiments.py` | All hallway experiments. Run a single one with `python3 experiments/run_experiments.py <name>` (see below). |
+| `policy_analysis.py` | Follows the optimal policy and records where each approximate policy would act differently, and how much value that costs. |
+| `rl.py` | Q-learning on the belief MDP, with a tabular version on the count statistic and a version using linear belief features. |
+
+Experiments available in `run_experiments.py`:
+
+| Name | What it measures |
+|---|---|
+| `core` | Every policy across horizons and noise levels. |
+| `optimal` | The exact optimum for T = 5, 10 and 20. |
+| `noise` | Performance at high noise levels (ε up to 0.45). |
+| `asym` | Asymmetric ErrP noise, using published miss and false-alarm rates. |
+| `eps` | A noise level that is unknown to the controller. |
+| `drift` | A user whose goal changes over time. |
+| `hand` | Planning with the hand's measured transitions instead of the assumed slip model. |
