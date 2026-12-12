@@ -1,6 +1,6 @@
 The core model. Every other part of the project imports from this package. 
 
-The hallway setup comes from D. A. Steines' stochastic-control framework for observational brain-computer interfaces (M.S. thesis, University of Illinois at Urbana-Champaign, 2011). The exact solver, QMDP, lookahead, and robustness extensions were added for my project.
+The hallway setup comes from D. A. Steines' stochastic-control framework for observational brain-computer interfaces (M.S. thesis, University of Illinois at Urbana-Champaign, 2011). I added exact solver, QMDP, lookahead, and robustness extensions.
 
 | File | Description |
 |---|---|
