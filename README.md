@@ -20,7 +20,7 @@ Against the exact optimum, Thompson sampling incurs up to 48% more regret and QM
 
 <p align="center"><small><i> <b>Fig. 6.</b> Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
 
-## Paper
+## Paper (PDF)
 
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
 
