@@ -1,6 +1,6 @@
 # Inferring Intent from Error Signals on a Prosthetic Hand
 
-Final project for AA228/CS238, Decision Making under Uncertainty (Stanford, Fall 2026). **Winner of the Best Project award.**
+Final project for AA228/CS238, Decision Making under Uncertainty (Stanford, Fall 2026).
 
 A prosthetic hand has to choose a grip for its user, but the user never states which grip they want. The only feedback is an error-related potential (ErrP): a brain signal that appears when the machine does something the user did not intend. Decoded ErrPs are noisy, so the hand has to act and infer the user's intent at the same time.
 
