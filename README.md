@@ -2,13 +2,13 @@
 
 **_Best Paper Award_: AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026)**
 
-<p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
-
 ## Abstract
 
 A passive brain–computer interface (BCI) for prosthetic control must infer a user's intended grip without explicit commands, learning instead from noisy error-related potentials (ErrPs) evoked when its actions are unwanted. I formulate this problem as a partially observable Markov decision process (POMDP) over five grip levels, with the intended grip as a hidden state and ErrPs as noisy observations. I derive an exact integer-valued representation of the belief state that counts the accumulated evidence against each candidate goal. This enables exactly optimal planning over horizons up to 20 steps, solving up to 5.7 million reachable belief states in under 90 seconds. Against this optimum, Thompson sampling incurs up to 48% greater regret and QMDP up to 17%, while two-step belief-state lookahead remains within 6% of optimal. Q-learning trained on simulated episodes also recovers near-optimal behavior, showing that effective information-seeking policies can be learned without access to the optimal policy. These findings persist under asymmetric ErrP decoding rates, unknown observation noise, and drifting user goals.
 
 I then evaluate the controller in a MuJoCo simulation of the PSYONIC Ability Hand, revealing a fundamental limitation of ErrP-only feedback. When an object obstructs finger closure, the controller's belief converges to the intended grip although the hand cannot achieve it: because ErrPs evaluate actions rather than their physical outcomes, they cannot distinguish a failed grasp from a successful one. Incorporating tactile contact measurements resolves this ambiguity and restores goal attainment in all simulated trials. Reliable prosthetic control therefore requires both intent inference and physical outcome feedback.
+
+<p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
 
 **Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo
 
