@@ -8,23 +8,23 @@ Everything needed to reproduce the results is provided in this repo. Please reac
 
 <p align="center"><small><i>The hand picks an action aₜ from its belief bₜ(g) about the user's goal grip g and reads the resulting grip sₜ₊₁. A simulated user sends a noisy error signal eₜ when the move is wrong, updating the belief.</i></small></p>
 
-<img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
-
-<p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
-
 ## Contributions
 
 - **An exact Bayes-optimal policy.** The belief depends only on a vector of counts, which makes the belief MDP finite and solvable exactly for horizons up to T = 20. This lets me measure Thompson sampling, QMDP, belief-space lookahead and Q-learning against the true optimum rather than against each other.
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
+<img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
+
+<p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
+
 Against the exact optimum, Thompson sampling incurs up to 48% more regret and QMDP up to 17%, while two-step lookahead stays within 6%. On the hand, fingertip force sensing fixes a failure that error signals alone cannot detect.
 
 ## Paper
 
-**[Read the full paper! (PDF)](paper.pdf)**
-
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
+
+**[Read the full paper! (PDF)](paper.pdf)**
 
 <small>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</small>
 
@@ -56,12 +56,9 @@ media/         figures and the paper preview used in this README
 third_party/   PSYONIC's Ability Hand API and MuJoCo model (MIT license)
 ```
 
-## Background
-
-This project extends my honors thesis work in the Neural Interaction Lab (Prof. Todd Coleman), which provided the hallway setup and a Thompson sampling prototype. The exact optimal solver, QMDP and lookahead, Q-learning, the robustness experiments, and the hand application were developed for this course.
-
 ## Acknowledgments
 
 - PSYONIC Ability Hand API and MuJoCo model: [psyonicinc/ability-hand-api](https://github.com/psyonicinc/ability-hand-api) (MIT license). The parts used are included in `third_party/psyonic/`, with my changes listed in its `NOTICE.md`.
 - MuJoCo physics engine (Todorov, Erez and Tassa, 2012).
 - Claude (Anthropic) assisted with writing and debugging code.
+- The CS 238 teaching team, Prof. Kochenderfer, and Prof. Coleman for their guidance and feedback throughout.
