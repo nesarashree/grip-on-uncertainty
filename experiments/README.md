@@ -1,4 +1,4 @@
-# experiments
+# Experiments
 
 Scripts that produce every result in the project. Outputs are written to `results/`.
 
