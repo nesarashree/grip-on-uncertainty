@@ -7,4 +7,4 @@ Runs the controller on a MuJoCo simulation of the PSYONIC Ability Hand. The next
 | `closed_loop_eval.py` | Runs closed-loop games for every goal, in free space and with a blocking bar, and saves `results/hand_closed_loop.json`. |
 | `record.py` | Records a game as an animated GIF in `media/`. |
 
-These scripts require the `mujoco` package.
+NOTE: These scripts require the `mujoco` package.
