@@ -1,8 +1,7 @@
 # A Grip on Uncertainty: Exact Belief-Space Planning from Error-Related Potentials, with Tactile Feedback for Prosthetic Control
 
-**_Best Paper Award_: AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026)**
-
 ## Abstract
+**AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026) — _Best Paper Award_**
 
 A passive brain–computer interface (BCI) for prosthetic control must infer a user's intended grip without explicit commands, learning instead from noisy error-related potentials (ErrPs) evoked when its actions are unwanted. I formulate this problem as a partially observable Markov decision process (POMDP) over five grip levels, with the intended grip as a hidden state and ErrPs as noisy observations. I derive an exact integer-valued representation of the belief state that counts the accumulated evidence against each candidate goal. This enables exactly optimal planning over horizons up to 20 steps, solving up to 5.7 million reachable belief states in under 90 seconds. Against this optimum, Thompson sampling incurs up to 48% greater regret and QMDP up to 17%, while two-step belief-state lookahead remains within 6% of optimal. Q-learning trained on simulated episodes also recovers near-optimal behavior, showing that effective information-seeking policies can be learned without access to the optimal policy. These findings persist under asymmetric ErrP decoding rates, unknown observation noise, and drifting user goals.
 
