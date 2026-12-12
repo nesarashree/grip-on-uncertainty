@@ -21,7 +21,7 @@ I then evaluate the controller in a MuJoCo simulation of the PSYONIC Ability Han
 
 <img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
 
-<p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout, the controller identifies the goal but the hand stays at 75%, because ErrPs judge actions, not outcomes. (b) With fingertip force sensing, the grip registers as 100% and the hand holds the grasp.</i></small></p>
+<p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
 
 ## Paper
 
