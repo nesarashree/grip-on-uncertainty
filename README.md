@@ -4,9 +4,7 @@ This is my final project for **AA228/CS238: Decision Making Under Uncertainty** 
 
 Everything needed to reproduce the results is provided in this repo. Please reach out with any feedback!
 
-**[Read the full paper! (PDF)](paper.pdf)**
-
-<sub>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</sub>
+<small>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</small>
 
 ## Overview
 
@@ -52,6 +50,8 @@ Thompson sampling ends up 30–48% above the optimum and QMDP 5–17%, while two
 When a bar blocks the fingers, the controller becomes certain the user wants 100%, but the hand stays at 75% and the user never signals an error, because "close more" is the right action. ErrPs judge actions, not outcomes. Counting the grip as 100% once the fingertip sensors read more than 35 N fixes this: all 30 closed-loop games with the bar end at the goal.
 
 ## Paper
+
+**[Read the full paper! (PDF)](paper.pdf)**
 
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
 
