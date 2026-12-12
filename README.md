@@ -8,42 +8,17 @@ Everything needed to reproduce the results is provided in this repo. Please reac
 
 <p align="center"><small><i>The hand picks an action aₜ from its belief bₜ(g) about the user's goal grip g and reads the resulting grip sₜ₊₁. A simulated user sends a noisy error signal eₜ when the move is wrong, updating the belief.</i></small></p>
 
+<img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
+
+<p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
+
 ## Contributions
 
 - **An exact Bayes-optimal policy.** The belief depends only on a vector of counts, which makes the belief MDP finite and solvable exactly for horizons up to T = 20. This lets me measure Thompson sampling, QMDP, belief-space lookahead and Q-learning against the true optimum rather than against each other.
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
-## Results
-
-### How close do simple policies get to optimal?
-
-Regret over 2000 games (lower is better, mean ± 95% CI):
-
-| Policy | ε = 0.2, T = 20 | ε = 0.3, T = 20 | ε = 0.3, T = 40 |
-|---|:---:|:---:|:---:|
-| Thompson sampling | 72.0 ± 2.0 | 119.4 ± 2.1 | 163.6 ± 4.3 |
-| QMDP | 57.1 ± 2.4 | 91.8 ± 3.0 | 137.6 ± 5.7 |
-| Two-step lookahead | 51.5 ± 2.1 | 84.3 ± 2.9 | **112.5 ± 4.8** |
-| Exact optimum | **48.7** | **83.5** | too large to solve |
-
-Thompson sampling ends up 30–48% above the optimum and QMDP 5–17%, while two-step lookahead stays within 6%.
-
-### Other findings
-
-| Experiment | Finding |
-|---|---|
-| **Q-learning** | Learns a near-optimal policy from simulated episodes (52.0 vs. 51.4 optimal at T = 10). |
-| **Unknown noise** | Inferring ε along with the goal recovers it (0.29 for a true 0.3). |
-| **Drifting goal** | A drift-aware filter raises goal tracking from 67% to 83%. |
-
-### On the hand
-
-<img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
-
-<p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
-
-When a bar blocks the fingers, the controller becomes certain the user wants 100%, but the hand stays at 75% and the user never signals an error, because "close more" is the right action. ErrPs judge actions, not outcomes. Counting the grip as 100% once the fingertip sensors read more than 35 N fixes this: all 30 closed-loop games with the bar end at the goal.
+Against the exact optimum, Thompson sampling incurs up to 48% more regret and QMDP up to 17%, while two-step lookahead stays within 6%. On the hand, fingertip force sensing fixes a failure that error signals alone cannot detect.
 
 ## Paper
 
