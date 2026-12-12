@@ -1,14 +1,18 @@
 # A Grip on Uncertainty: Exact Belief-Space Planning from Error-Related Potentials, with Tactile Feedback for Prosthetic Control
 
-This is my final project for **AA228/CS238: Decision Making Under Uncertainty** at Stanford University, for which I was honored to receive the **Best Paper Award (Fall 2026**). I looked at how a prosthetic hand could figure out what grip someone wants using only noisy brain error signals — a step toward my Honors Thesis in the Neural Interaction Lab. 
+This is my final project for **AA228/CS238: Decision Making Under Uncertainty** at Stanford University, for which I was honored to receive the **Best Paper Award (Fall 2026)**. I looked at how a prosthetic hand could figure out what grip someone wants using only noisy brain error signals — a step toward my Honors Thesis in the Neural Interaction Lab.
 
 Everything needed to reproduce the results is provided in this repo. Please reach out with any feedback!
+
+**[Read the full paper! (PDF)](paper.pdf)**
+
+<sub>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</sub>
+
+## Overview
 
 <p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
 
 <p align="center"><small><i>The hand picks an action aₜ from its belief bₜ(g) about the user's goal grip g and reads the resulting grip sₜ₊₁. A simulated user sends a noisy error signal eₜ when the move is wrong, updating the belief.</i></small></p>
-
-**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo
 
 ## Contributions
 
@@ -16,34 +20,53 @@ Everything needed to reproduce the results is provided in this repo. Please reac
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
+## Results
+
+### How close do simple policies get to optimal?
+
+Regret over 2000 games (lower is better, mean ± 95% CI):
+
+| Policy | ε = 0.2, T = 20 | ε = 0.3, T = 20 | ε = 0.3, T = 40 |
+|---|:---:|:---:|:---:|
+| Thompson sampling | 72.0 ± 2.0 | 119.4 ± 2.1 | 163.6 ± 4.3 |
+| QMDP | 57.1 ± 2.4 | 91.8 ± 3.0 | 137.6 ± 5.7 |
+| Two-step lookahead | 51.5 ± 2.1 | 84.3 ± 2.9 | **112.5 ± 4.8** |
+| Exact optimum | **48.7** | **83.5** | too large to solve |
+
+Thompson sampling ends up 30–48% above the optimum and QMDP 5–17%, while two-step lookahead stays within 6%.
+
+### Other findings
+
+| Experiment | Finding |
+|---|---|
+| **Q-learning** | Learns a near-optimal policy from simulated episodes (52.0 vs. 51.4 optimal at T = 10). |
+| **Unknown noise** | Inferring ε along with the goal recovers it (0.29 for a true 0.3). |
+| **Drifting goal** | A drift-aware filter raises goal tracking from 67% to 83%. |
+
+### On the hand
+
 <img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
 
 <p align="center"><small><i>Closed-loop games on the simulated Ability Hand, with a bar blocking the fingers and a goal grip of 100%. (a) With finger-angle readout. (b) With fingertip force sensing. </i></small></p>
 
-## Paper
+When a bar blocks the fingers, the controller becomes certain the user wants 100%, but the hand stays at 75% and the user never signals an error, because "close more" is the right action. ErrPs judge actions, not outcomes. Counting the grip as 100% once the fingertip sensors read more than 35 N fixes this: all 30 closed-loop games with the bar end at the goal.
 
-**[Read the full paper! (PDF)](paper.pdf)**
+## Paper
 
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
 
-## Results
+## Running the code
 
-Regret over 2000 games (mean ± 95% confidence interval):
+Requires Python 3.10 or later.
 
-| Policy | ε = 0.2, T = 20 | ε = 0.3, T = 20 | ε = 0.3, T = 40 |
-|---|---|---|---|
-| Thompson sampling | 72.0 ± 2.0 | 119.4 ± 2.1 | 163.6 ± 4.3 |
-| QMDP | 57.1 ± 2.4 | 91.8 ± 3.0 | 137.6 ± 5.7 |
-| Two-step lookahead | 51.5 ± 2.1 | 84.3 ± 2.9 | **112.5 ± 4.8** |
-| Exact optimum | **48.7** | **83.5** | intractable |
+```bash
+pip install -r requirements.txt
+python3 experiments/run_experiments.py   # all hallway experiments, about 20 minutes
+python3 experiments/rl.py                # Q-learning
+python3 hand/closed_loop_eval.py         # closed-loop games on the simulated hand
+```
 
-- **Exact solution.** The belief has the form b(g) ∝ r^(m_g), where r = ε/(1−ε) and m_g counts the signals that contradicted goal g. The counts are therefore a sufficient statistic. At T = 20 the belief MDP has 5.7 million states and solves in about 1.5 minutes.
-- **Optimality gaps.** Thompson sampling incurs 30–48% more regret than the optimum, QMDP 5–17%, and two-step lookahead stays within 6%.
-- **Reinforcement learning.** Q-learning approaches the optimum: tabular Q-learning on the counts reaches 52.0 against an optimal 51.4 (T = 10, 5×10⁵ episodes), and linear belief features reach 85.5 against 83.5 (T = 20).
-- **Reward versus identification.** QMDP earns more reward than Thompson sampling, but Thompson sampling identifies the goal more reliably. Lookahead does well on both.
-- **Unknown noise level.** Inferring ε jointly with the goal recovers it accurately (0.29 for a true value of 0.3). Wrongly assuming a low ε barely changes reward but leaves the belief confidently wrong.
-- **Drifting goal.** A drift-aware filter raises goal tracking from 67% to 83%.
-- **Hand.** When a bar blocks the fingers, every 100%-goal game ends with the correct belief, but the hand never reaches the goal. The user never signals an error, because "close more" is the correct action: ErrPs judge actions, not outcomes, so they cannot report a failed grasp. Treating the grip as 100% once the fingertip sensors read more than 35 N fixes this, and all 30 closed-loop bar games then end at the goal.
+Every experiment uses 2000 games per setting with seed 0, and every method sees the same random draws, so differences between methods are not due to noise.
 
 ## Repository layout
 
@@ -59,19 +82,6 @@ paper.pdf      the final paper
 media/         figures and the paper preview used in this README
 third_party/   PSYONIC's Ability Hand API and MuJoCo model (MIT license)
 ```
-
-## Running the code
-
-Requires Python 3.10 or later.
-
-```bash
-pip install -r requirements.txt
-python3 experiments/run_experiments.py   # all hallway experiments, about 20 minutes
-python3 experiments/rl.py                # Q-learning
-python3 hand/closed_loop_eval.py         # closed-loop games on the simulated hand
-```
-
-Every experiment uses 2000 games per setting with seed 0, and every method sees the same random draws (common random numbers), so differences between methods are not due to noise.
 
 ## Background
 
