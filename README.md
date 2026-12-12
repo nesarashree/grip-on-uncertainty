@@ -4,10 +4,6 @@ This is my final project for **AA228/CS238: Decision Making Under Uncertainty** 
 
 Everything needed to reproduce the results is provided in this repo. Please reach out with any feedback!
 
-<small>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</small>
-
-## Overview
-
 <p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
 
 <p align="center"><small><i>The hand picks an action aₜ from its belief bₜ(g) about the user's goal grip g and reads the resulting grip sₜ₊₁. A simulated user sends a noisy error signal eₜ when the move is wrong, updating the belief.</i></small></p>
