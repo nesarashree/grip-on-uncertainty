@@ -28,7 +28,7 @@ Against the exact optimum, Thompson sampling incurs up to 48% more regret and QM
 
 ## Running the code
 
-Requires Python 3.10 or later.
+Requires Python 3.10 or later. See requirements.
 
 ```bash
 pip install -r requirements.txt
