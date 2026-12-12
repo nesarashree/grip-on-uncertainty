@@ -8,7 +8,7 @@ A passive brain–computer interface (BCI) for prosthetic control must infer a u
 
 I then evaluate the controller in a MuJoCo simulation of the PSYONIC Ability Hand, revealing a fundamental limitation of ErrP-only feedback. When an object obstructs finger closure, the controller's belief converges to the intended grip although the hand cannot achieve it: because ErrPs evaluate actions rather than their physical outcomes, they cannot distinguish a failed grasp from a successful one. Incorporating tactile contact measurements resolves this ambiguity and restores goal attainment in all simulated trials. Reliable prosthetic control therefore requires both intent inference and physical outcome feedback.
 
-**Keywords:** brain–computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo
+**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo
 
 ## Contributions
 
