@@ -1,6 +1,6 @@
 # A Grip on Uncertainty: Exact Belief-Space Planning from Error-Related Potentials, with Tactile Feedback for Prosthetic Control
 
-**_Best Paper Award Recipient_: AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026)**
+**_Best Paper Award_: AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026)**
 
 ## Abstract
 
