@@ -14,7 +14,7 @@ Everything needed to reproduce the results is provided in this repo. Please reac
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
-Against the exact optimum, Thompson sampling incurs up to 48% more regret and QMDP up to 17%, while two-step lookahead stays within 6%. On the hand, fingertip force sensing fixes a failure that error signals alone cannot detect.
+I found an exact solution to an intent-inference problem for brain-controlled prosthetics and used it to show how far common approximations fall from optimal. On a simulated hand, I found that error signals alone can't detect a failed grasp: ErrPs tell us what the user wants, but touch sensing is needed to tell whether the hand achieved it, so a reliable prosthesis likely needs both.
 
 <img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
 
