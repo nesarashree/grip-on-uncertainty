@@ -2,6 +2,10 @@
 
 **_Best Paper Award_: AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026)**
 
+<p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
+
+*The closed loop on the hand. The policy picks an action from the current belief, the simulated user responds with a noisy error signal that updates the belief, and the next grip level is read from the simulated hand itself rather than from the hallway slip model.*
+
 ## Abstract
 
 A passive brain–computer interface (BCI) for prosthetic control must infer a user's intended grip without explicit commands, learning instead from noisy error-related potentials (ErrPs) evoked when its actions are unwanted. I formulate this problem as a partially observable Markov decision process (POMDP) over five grip levels, with the intended grip as a hidden state and ErrPs as noisy observations. I derive an exact integer-valued representation of the belief state that counts the accumulated evidence against each candidate goal. This enables exactly optimal planning over horizons up to 20 steps, solving up to 5.7 million reachable belief states in under 90 seconds. Against this optimum, Thompson sampling incurs up to 48% greater regret and QMDP up to 17%, while two-step belief-state lookahead remains within 6% of optimal. Q-learning trained on simulated episodes also recovers near-optimal behavior, showing that effective information-seeking policies can be learned without access to the optimal policy. These findings persist under asymmetric ErrP decoding rates, unknown observation noise, and drifting user goals.
@@ -15,10 +19,6 @@ I then evaluate the controller in a MuJoCo simulation of the PSYONIC Ability Han
 - **An exact Bayes-optimal policy.** The belief depends only on a vector of counts, which makes the belief MDP finite and solvable exactly for horizons up to T = 20. This lets me measure Thompson sampling, QMDP, belief-space lookahead and Q-learning against the true optimum rather than against each other.
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
-
-<p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
-
-*The closed loop on the hand. The policy picks an action from the current belief, the simulated user responds with a noisy error signal that updates the belief, and the next grip level is read from the simulated hand itself rather than from the slip model.*
 
 <img src="media/hand_filmstrip.svg" alt="Closed-loop games on the simulated Ability Hand with a bar blocking the fingers" width="100%">
 
