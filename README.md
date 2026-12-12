@@ -10,6 +10,8 @@ I then evaluate the controller in a MuJoCo simulation of the PSYONIC Ability Han
 
 <p align="center"><img src="media/closed_loop.svg" alt="The closed control loop on the simulated hand" width="600"></p>
 
+<p align="center"><small><i>The hand picks an action aₜ from its belief bₜ(g) about your goal grip g, reads the new grip sₜ₊₁, and updates its belief from your noisy error signal eₜ.</i></small></p>
+
 **Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo
 
 ## Contributions
