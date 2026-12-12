@@ -14,4 +14,4 @@ Saved outputs of every experiment, so results can be inspected without rerunning
 | `rl.json` | Q-learning learning curves. |
 | `hand_mismatch.json` | Planning with the hand's measured transitions. |
 | `hand_closed_loop.json` | Closed-loop games on the simulated hand. |
-| `hand_*_goal*.json` | Step-by-step logs of the recorded games shown in `media/`. |
+| `hand_*_goal*.json` | Step-by-step logs of the games recorded with `hand/record.py`. |

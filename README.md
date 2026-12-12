@@ -10,15 +10,13 @@ I model this as a POMDP on a five-level "hallway" of grip settings (0, 25, 50, 7
 - **Robustness tests** under asymmetric ErrP noise (using published decoding rates), an unknown noise level, and a goal that drifts over time.
 - **A simulated prosthetic hand.** I run the controller on a MuJoCo model of the PSYONIC Ability Hand and identify a failure mode of ErrP-only feedback, which fingertip force sensing resolves.
 
-| Free space, goal 75% | Bar blocking the fingers, goal 100% | Bar, with force readout |
-|---|---|---|
-| ![free](media/hand_free_goal75.gif) | ![bar](media/hand_bar_goal100.gif) | ![force](media/hand_bar_goal100_force.gif) |
+## Paper
 
-The right half of each animation shows the machine's belief over the user's goal; the true goal, which the machine never observes, is shown in blue. In the middle animation, the machine becomes certain that the user wants a 100% grip, but the bar stops the fingers at 75%. The user never signals an error, because "close more" is the correct action. ErrPs judge actions, not outcomes, so they cannot report a grasp that failed. Treating the grip as 100% once the fingertip sensors read more than 35 N restores the missing outcome information (right).
+**[Read the full paper (PDF)](paper.pdf)**
+
+[![First page of the paper](media/paper_preview.png)](paper.pdf)
 
 ## Results
-
-![Regret of each policy versus horizon and noise level](media/regret.png)
 
 Regret over 2000 games (mean ± 95% confidence interval):
 
@@ -35,9 +33,7 @@ Regret over 2000 games (mean ± 95% confidence interval):
 - **Reward versus identification.** QMDP earns more reward than Thompson sampling, but Thompson sampling identifies the goal more reliably. Lookahead does well on both.
 - **Unknown noise level.** Inferring ε jointly with the goal recovers it accurately (0.29 for a true value of 0.3). Wrongly assuming a low ε barely changes reward but leaves the belief confidently wrong.
 - **Drifting goal.** A drift-aware filter raises goal tracking from 67% to 83%.
-- **Hand.** With the bar in place, every 100%-goal game ends with the correct belief but the hand never reaches the goal. With the force readout, all 30 closed-loop bar games end at the goal.
-
-![Percentage of steps at the goal grip on the simulated hand](media/hand_mismatch.png)
+- **Hand.** When a bar blocks the fingers, every 100%-goal game ends with the correct belief, but the hand never reaches the goal. The user never signals an error, because "close more" is the correct action: ErrPs judge actions, not outcomes, so they cannot report a failed grasp. Treating the grip as 100% once the fingertip sensors read more than 35 N fixes this, and all 30 closed-loop bar games then end at the goal.
 
 ## Repository layout
 
@@ -49,7 +45,8 @@ experiments/   scripts that produce every result in results/
 hand/          the MuJoCo Ability Hand in the control loop
 results/       saved outputs of every experiment
 data/          the hand's measured transition table
-media/         animations and plots used in this README
+paper.pdf      the final paper
+media/         the paper preview image used in this README
 third_party/   PSYONIC's Ability Hand API and MuJoCo model (MIT license)
 ```
 
