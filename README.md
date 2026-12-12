@@ -1,6 +1,6 @@
 # A Grip on Uncertainty: Exact Belief-Space Planning from Error-Related Potentials, with Tactile Feedback for Prosthetic Control
 
-**AA228/CS238: Decision Making Under Uncertainty (Stanford University) — _Best Paper Award, Fall 2026_**
+This is my final project for **AA228/CS238: Decision Making Under Uncertainty** at Stanford University. I looked at how a prosthetic hand could figure out what grip someone wants using only noisy brain error signals — a step toward my Honors Thesis in the Neural Interaction Lab. I was honored to receive the **Best Paper Award (Fall 2026**) for it. Everything needed to reproduce the results is provided in this repo. I'd love to hear any feedback!
 
 ## Abstract
 
