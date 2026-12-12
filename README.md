@@ -1,4 +1,4 @@
-# Inferring Intent from Error Signals on a Prosthetic Hand
+# A Grip on Uncertainty: Exact Belief-Space Planning from Error-Related Potentials, with Tactile Feedback for Prosthetic Control
 
 **_Best Paper Award Recipient_: AA228/CS238: Decision Making Under Uncertainty, Stanford (Fall 2026)**
 
