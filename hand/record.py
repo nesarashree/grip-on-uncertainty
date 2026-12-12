@@ -1,5 +1,5 @@
 """records a closed loop game on the sim hand as a gif (hand left, belief right), plus a still
-per step for the filmstrip figure and a json log.
+per step and a json log.
 
     python3 hand/record.py --scene free --goal 3            # media/hand_free_goal75.gif
     python3 hand/record.py --scene bar  --goal 4            # media/hand_bar_goal100.gif

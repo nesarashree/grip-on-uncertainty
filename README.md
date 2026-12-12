@@ -18,7 +18,7 @@ right side of each gif is the machine's belief over the person's goal (blue = tr
 
 ## results
 
-![regret](figures/plots/regret.png)
+![regret](media/regret.png)
 
 regret over 2000 games (± 95% ci):
 
@@ -37,24 +37,20 @@ regret over 2000 games (± 95% ci):
 - drifting goal: a drift-aware filter raises tracking from 67% to 83%
 - on the hand: with the bar, goal-100% games end with the right guess every time and the hand never at the goal. with the force readout all 30 closed-loop bar games end at the goal
 
-![hand](figures/plots/hand_mismatch.png)
+![hand](media/hand_mismatch.png)
 
 ## what's in here
 
+each folder has its own short readme.
+
 ```
-hallway/        the pomdp + the policies
-  model.py        5 tiles, left/stay/right, slip model, reward, backward induction
-  belief.py       simulated person + bayes filters (known eps, unknown eps, drift)
-  policies.py     thompson, qmdp, lookahead, oracle, ignore
-  optimal.py      exact bayes-optimal solver on the counts
-  game.py         plays games with common random numbers so every method sees the same noise
-experiments/    scripts that make every number -> results/*.json
-hand/           mujoco ability hand in the loop (sim, transition table, closed loop, gifs)
-figures/        make_figures.py -> figures/plots/
-results/        saved outputs of every experiment
-data/           the hand's measured transition table
-tests/          a few sanity checks
-third_party/psyonic/   the bits of psyonic's ability hand api + mujoco model i use (mit license)
+hallway/       the pomdp, the policies, and the exact optimal solver
+experiments/   scripts that produce every number -> results/
+hand/          the mujoco ability hand in the loop
+results/       saved outputs of every experiment
+data/          the hand's measured transition table
+media/         gifs and plots for this readme
+third_party/   psyonic's ability hand api + mujoco model (mit)
 ```
 
 ## running it
@@ -63,15 +59,9 @@ python 3.10+
 
 ```bash
 pip install -r requirements.txt
-python3 tests/test_hallway.py
-python3 experiments/run_experiments.py           # all the hallway stuff, ~20 min
-python3 experiments/run_experiments.py optimal   # or just one: optimal | noise | asym | core | eps | drift | hand
-python3 experiments/rl.py                        # q-learning, a few min
-python3 experiments/policy_analysis.py
-python3 hand/measure_transitions.py
-python3 hand/closed_loop_eval.py
-python3 hand/record.py --scene bar --goal 4 --readout force   # makes a gif
-python3 figures/make_figures.py
+python3 experiments/run_experiments.py   # all the hallway stuff, ~20 min
+python3 experiments/rl.py                # q-learning
+python3 hand/closed_loop_eval.py         # the hand games
 ```
 
 everything uses 2000 games per setting, seed 0, same random numbers across methods.
