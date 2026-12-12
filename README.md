@@ -51,6 +51,8 @@ When a bar blocks the fingers, the controller becomes certain the user wants 100
 
 <a href="paper.pdf"><img src="media/paper_preview.svg" alt="First page of the paper" width="100%"></a>
 
+<small>**Keywords:** brain-computer interfaces, error-related potentials, POMDP, Bayes-optimal planning, belief-space planning, Thompson sampling, QMDP, reinforcement learning, prosthetic control, tactile feedback, MuJoCo</small>
+
 ## Running the code
 
 Requires Python 3.10 or later.
